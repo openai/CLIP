@@ -212,7 +212,7 @@ def tokenize(texts: Union[str, List[str]], context_length: int = 77, truncate: b
         An input string or a list of input strings to tokenize
 
     context_length : int
-        The context length to use; all CLIP models use 77 as the context length
+        The context length must be positive. All CLIP models use 77.
 
     truncate: bool
         Whether to truncate the text in case its encoding is longer than the context length
@@ -222,6 +222,9 @@ def tokenize(texts: Union[str, List[str]], context_length: int = 77, truncate: b
     A two-dimensional tensor containing the resulting tokens, shape = [number of input strings, context_length].
     We return LongTensor when torch version is <1.8.0, since older index_select requires indices to be long.
     """
+    if context_length <= 0:
+        raise ValueError("context_length must be positive")
+
     if isinstance(texts, str):
         texts = [texts]
 
