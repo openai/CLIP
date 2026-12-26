@@ -16,3 +16,13 @@ def test_single_token_truncation_keeps_end_token():
     tokens = clip.tokenize("hello", context_length=1, truncate=True)
     assert tokens.shape == (1, 1)
     assert tokens[0, 0] == end_token
+
+
+def test_invalid_length_fails_before_encoding_or_allocation(monkeypatch):
+    def unexpected_call(*args, **kwargs):
+        pytest.fail("invalid context length must be rejected before encoding or allocation")
+
+    monkeypatch.setattr(clip.clip._tokenizer, "encode", unexpected_call)
+    monkeypatch.setattr(clip.clip.torch, "zeros", unexpected_call)
+    with pytest.raises(ValueError, match="context_length"):
+        clip.tokenize("hello", context_length=0)
