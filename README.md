@@ -60,9 +60,9 @@ Returns the model and the TorchVision transform needed by the model, specified b
 
 The device to run the model can be optionally specified, and the default is to use the first CUDA device if there is any, otherwise the CPU. When `jit` is `False`, a non-JIT version of the model will be loaded.
 
-#### `clip.tokenize(text: Union[str, List[str]], context_length=77)`
+#### `clip.tokenize(texts: Union[str, List[str]], context_length=77, truncate=False)`
 
-Returns a LongTensor containing tokenized sequences of given text input(s). This can be used as the input to the model
+Returns a tensor of token IDs (int32 on PyTorch 1.8 and later, int64 on earlier versions). `context_length` must be positive. If a sequence is too long, the function raises a `RuntimeError` unless `truncate=True`, which reserves the final position for the end-of-text token.
 
 ---
 
